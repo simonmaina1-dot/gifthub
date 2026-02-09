@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gifthub Clothing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/company logo.jpeg" alt="Gifthub Clothing Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#flash-sales">Flash Sales</a></li>
+                <li><a href="#new-in-stock">New In Stock</a></li>
+            </ul>
+        </nav>
+        <button id="admin-toggle">Admin</button>
+    </header>
+
+    <div class="container">
+        <section id="hero">
+            <div id="hero-content">
+                <h1>Welcome to Gifthub Clothing</h1>
+                <p>Discover the latest trends in fashion with our exclusive collection</p>
+                <img src="images/company logo.jpeg" alt="Gifthub Clothing Hero">
+            </div>
+        </section>
+
+        <div id="login-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Admin Login</h2>
+                <form id="login-form">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <main>
+            <section id="flash-sales">
+                <h2>⚡ Flash Sales</h2>
+                <p>Limited time offers - Check back often!</p>
+                <div class="product-grid" id="flash-sales-grid">
+                    <!-- Flash sale products will be loaded here -->
+                </div>
+            </section>
+
+            <section id="new-in-stock">
+                <h2>🆕 New In Stock</h2>
+                <p>Fresh arrivals just added!</p>
+                <div class="product-grid" id="new-in-stock-grid">
+                    <!-- New products will be loaded here -->
+                </div>
+            </section>
+
+            <section id="categories">
+                <h2>Categories</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <h3>T-Shirts</h3>
+                        <p>Comfortable and stylish</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>Jeans</h3>
+                        <p>Classic and modern fits</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>Jackets</h3>
+                        <p>For all seasons</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>Dresses</h3>
+                        <p>Elegant and casual</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="products">
+                <h2>Our Products</h2>
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+
+            <section id="admin-section" class="hidden">
+                <h2>Admin Panel</h2>
+                <div class="admin-stats">
+                    <span id="product-count">Total Products: 0</span>
+                </div>
+                <button id="logout-btn">Logout</button>
+                <button id="clear-all-btn" class="danger-btn">Clear All Products</button>
+                
+                <div class="admin-filter">
+                    <label for="category-filter">Filter by Category:</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="T-Shirts">T-Shirts</option>
+                        <option value="Jeans">Jeans</option>
+                        <option value="Jackets">Jackets</option>
+                        <option value="Dresses">Dresses</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <form id="add-product-form">
+                    <label for="product-name">Product Name:</label>
+                    <input type="text" id="product-name" required>
+                    <label for="product-price">Price:</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                    <label for="product-category">Category:</label>
+                    <select id="product-category" required>
+                        <option value="T-Shirts">T-Shirts</option>
+                        <option value="Jeans">Jeans</option>
+                        <option value="Jackets">Jackets</option>
+                        <option value="Dresses">Dresses</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="product-image">Image URL:</label>
+                    <input type="url" id="product-image" required>
+                    <button type="submit">Add Product</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" id="edit-close">&times;</span>
+            <h2>Edit Product</h2>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-index">
+                <label for="edit-product-name">Product Name:</label>
+                <input type="text" id="edit-product-name" required>
+                <label for="edit-product-price">Price:</label>
+                <input type="number" id="edit-product-price" step="0.01" required>
+                <label for="edit-product-category">Category:</label>
+                <select id="edit-product-category" required>
+                    <option value="T-Shirts">T-Shirts</option>
+                    <option value="Jeans">Jeans</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Dresses">Dresses</option>
+                    <option value="Other">Other</option>
+                </select>
+                <label for="edit-product-image">Image URL:</label>
+                <input type="url" id="edit-product-image" required>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" id="confirm-close">&times;</span>
+            <h2>Confirm Delete</h2>
+            <p id="confirm-message">Are you sure you want to delete this product?</p>
+            <input type="hidden" id="confirm-index">
+            <input type="hidden" id="confirm-type">
+            <div class="confirm-buttons">
+                <button id="confirm-yes" class="danger-btn">Yes, Delete</button>
+                <button id="confirm-no" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="contact">
+            <h3>Contact Us</h3>
+            <p>Phone: 0703161890</p>
+            <p><a href="https://instagram.com/gifthubclothing" target="_blank">Follow us on Instagram</a></p>
+        </div>
+        <div class="reviews">
+            <h3>Reviews</h3>
+            <p>"Great quality clothes!" - Customer A</p>
+            <p>"Fast delivery!" - Customer B</p>
+        </div>
+        <div class="qr-code">
+            <h3>Scan QR Code</h3>
+            <div id="qrcode"></div>
+            <p class="qr-text">Scan to visit our store!</p>
+        </div>
+    </footer>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Generate QR code that links to this website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get the current page URL
+            const pageUrl = window.location.href;
+            
+            // Generate QR code
+            new QRCode(document.getElementById("qrcode"), {
+                text: pageUrl,
+                width: 120,
+                height: 120,
+                colorDark: "#000000",
+                colorLight: "#FFFF00",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
